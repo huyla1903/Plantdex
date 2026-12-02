@@ -1,9 +1,9 @@
 /*
 @title        Plantdex - data
-@version      0.3.1
+@version      0.3.2
 @author       La Gia Huy
 @since        2026-11-16
-@updated      2026-11-17
+@updated      2026-12-02
 @engine       JavaScript (ES5, browser)
 @target       Plantdex web app (index.html)
 @about        Every LEGO Botanicals planter-buddy set and its two figures. Edit this file by
@@ -231,15 +231,16 @@ window.PLANTDEX = {
       ]
     },
     {
-      // Pre-release: facts from retailer leaks (BrickEconomy, Stonewars), not LEGO.com yet.
-      // Check name, date, prices and links against the product page once it's live.
+      // Pre-release: name, date, pieces and prices from LEGO's official images (Brickset,
+      // 2 Dec 2026), not LEGO.com yet. Brickset hosts the images itself, so the gallery and
+      // figures wait for the lego.com product page (LEGO CDN URLs only).
       sku: "11518",
       name: "Lovely Plants",
       released: "2027-01-01",
       pieces: 274,
       prices: ["US$22.99", "€19.99", "£17.99"],
       color: "#e8798a",
-      about: "Announced for January 2027. Early leaks call it Lovely Plants; later retail data points to Plants in Love as the final name. The figures haven't been revealed yet.",
+      about: "Out 1 January 2027, in time for Valentine's Day: a couple of planter buddies made to be given as a gift. LEGO revealed the set on 2 December 2026; the figures' names and stories will follow with the product page and instructions.",
       gallery: [],
       figures: []
     }
