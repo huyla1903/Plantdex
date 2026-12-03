@@ -1,9 +1,9 @@
 /*
 @title        Plantdex - app
-@version      0.4.0
+@version      0.4.1
 @author       La Gia Huy
 @since        2026-11-16
-@updated      2026-11-17
+@updated      2026-12-03
 @engine       JavaScript (ES5, browser), no framework
 @target       Modern browsers incl. iOS Safari; data from data.js (window.PLANTDEX)
 @about        Dex of the LEGO Botanicals planter buddies. Hash routes:
@@ -19,7 +19,9 @@
               image fails to load, gets a drawn pot in its pot colour.
               Keys: Esc / Backspace = back, arrow keys = previous / next page or image,
               H home, M settings, T theme, 1-4 home filters, O / W owned / wishlist.
-@changelog    0.4.0  From Scaledex: single-key shortcuts (listed in Settings, shown in button
+@changelog    0.4.1  Figure size without a width shows only the height; a missing story no
+                     longer links to instructions the set doesn't have yet.
+              0.4.0  From Scaledex: single-key shortcuts (listed in Settings, shown in button
                      tooltips) and a "Buy me a coffee" section (VietQR code + Ko-fi).
               0.3.1  Sets announced without figures (figures: []) show "not revealed yet";
                      LEGO.com and instructions links are optional.
@@ -430,7 +432,7 @@
       ["Set", '<a href="#/set/' + s.sku + '">' + s.sku + " " + esc(s.name) + "</a>"],
       ["Plant", esc(f.plant) + (f.latin ? ' <i class="muted">' + esc(f.latin) + "</i>" : "")],
       ["Pot", '<span class="swatch" style="background:' + f.color + '"></span>' + esc(f.pot)],
-      ["Size", f.size ? cmIn(f.size.h) + " tall, " + f.size.w + " cm wide" : ""],
+      ["Size", f.size ? cmIn(f.size.h) + " tall" + (f.size.w ? ", " + f.size.w + " cm wide" : "") : ""],
       ["Pose", esc(f.pose)],
       ["Special", esc(f.feature)],
       ["Accessory", esc(f.extras)]
@@ -438,7 +440,9 @@
     var story = f.story ? (f.greeting ? '<p class="greeting">' + esc(f.greeting) + "</p>" : "") +
       f.story.split(/\n\s*\n/).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") +
       '<p class="src">From ' + esc(figName(f)) + "'s instruction booklet</p>" :
-      '<p class="muted">Not added yet. The story is printed in ' + esc(figName(f)) + '\'s booklet in the <a href="' + esc(s.instructions) + '" target="_blank" rel="noopener">building instructions</a>.</p>';
+      (s.instructions ?
+        '<p class="muted">Not added yet. The story is printed in ' + esc(figName(f)) + '\'s booklet in the <a href="' + esc(s.instructions) + '" target="_blank" rel="noopener">building instructions</a>.</p>' :
+        '<p class="muted">Not added yet. The story is printed in ' + esc(figName(f)) + '\'s instruction booklet, which LEGO hasn\'t published yet.</p>');
     var since = own && typeof st.owned[f.id] === "string" ? '<p class="since">Owned since ' + fmtDate(st.owned[f.id]) + "</p>" : "";
     return header("#/set/" + s.sku) + '<main class="wrap" style="--c:' + f.color + '">' +
       '<div class="title"><a class="sku" href="#/set/' + s.sku + '">' + s.sku + " · " + esc(s.name) + "</a><h1>" + esc(figName(f)) + unofficial(f) + "</h1>" +

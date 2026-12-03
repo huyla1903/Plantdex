@@ -1,9 +1,9 @@
 /*
 @title        Plantdex - data
-@version      0.3.2
+@version      0.3.3
 @author       La Gia Huy
 @since        2026-11-16
-@updated      2026-12-02
+@updated      2026-12-03
 @engine       JavaScript (ES5, browser)
 @target       Plantdex web app (index.html)
 @about        Every LEGO Botanicals planter-buddy set and its two figures. Edit this file by
@@ -36,8 +36,8 @@
                                         of a group photo (zoom 1 = whole image; x, y = focus
                                         point in %). Without it the tile uses the first image
                                         tagged with fig, else a drawn pot.
-                size                    { h, w } in cm, from LEGO's product page; null if LEGO
-                                        doesn't give it
+                size                    { h, w } in cm, from LEGO's product page (w may be left
+                                        out); null if LEGO doesn't give it
                 pose, feature, extras   short facts shown on the figure page
                 greeting, story         the text from the figure's instruction booklet: the
                                         headline and the body. Blank line in story = new
@@ -231,18 +231,69 @@ window.PLANTDEX = {
       ]
     },
     {
-      // Pre-release: name, date, pieces and prices from LEGO's official images (Brickset,
-      // 2 Dec 2026), not LEGO.com yet. Brickset hosts the images itself, so the gallery and
-      // figures wait for the lego.com product page (LEGO CDN URLs only).
+      // Pre-order on LEGO.com since 3 Dec 2026 (page checked that day). EUR/GBP prices are from
+      // LEGO's announcement images (Brickset, 2 Dec 2026). No instructions yet: the figures'
+      // names and stories wait for the booklets, so they go by pot colour like 10349.
       sku: "11518",
       name: "Lovely Plants",
+      tagline: "Cute decor: 2 plants in smiling pots with adjustable arms",
       released: "2027-01-01",
       pieces: 274,
+      ages: "9+",
       prices: ["US$22.99", "€19.99", "£17.99"],
       color: "#e8798a",
-      about: "Out 1 January 2027, in time for Valentine's Day: a couple of planter buddies made to be given as a gift. LEGO revealed the set on 2 December 2026; the figures' names and stories will follow with the product page and instructions.",
-      gallery: [],
-      figures: []
+      lego: "https://www.lego.com/en-us/product/lovely-plants-11518",
+      about: "A couple of planter buddies made to be given as a gift, out 1 January 2027 in time for Valentine's Day. The flowers stand for love: bleeding heart for everlasting love and forget-me-nots for an enduring connection. Swap the red pot's long arm for a short one and the two can walk arm in arm.",
+      gallery: [
+        LEGO_CDN + "blt0548f859a2bda85c/blt5b2fb3bc68725428-11518_Prod.png",
+        { src: LEGO_CDN + "bltc1a1c102a7631494/blt5b2fb3bc68725428-11518_boxprod_v39_en-us.png", caption: "With the box" },
+        LEGO_CDN + "blt5ef50e8e2d1c3f34/blt5b2fb3bc68725428-11518_WEB_SEC01_NOBG.png",
+        { src: LEGO_CDN + "blt4dadc0108a3a5b80/blt5b2fb3bc68725428-11518_WEB_SEC02_NOBG.png", caption: "Arm in arm" },
+        { src: LEGO_CDN + "blt5b755965440273ff/blt5b2fb3bc68725428-11518_WEB_SEC03_NOBG.png", caption: "The plants swap between pots", fig: "pink" },
+        { src: LEGO_CDN + "blt920a6fb3043801e1/blt5b2fb3bc68725428-11518_WEB_SEC04_NOBG.png", caption: "Red is 14 cm (5.5 in.) tall", fig: "red" },
+        { src: LEGO_CDN + "blt90835fab7d090bb1/blt5b2fb3bc68725428-11518_ecomBuildDim_02.png", caption: "15 × 13.4 × 9.3 cm with the long arm out" },
+        LEGO_CDN + "bltdfd3d1c6a70b4ccf/blt5b2fb3bc68725428-11518_Lifestyle_cons.jpg",
+        LEGO_CDN + "blt5de25695f24990bd/blt5b2fb3bc68725428-11518_Lifestyle_cons_2.jpg",
+        LEGO_CDN + "blt05eb827f58083f4f/blt5b2fb3bc68725428-11518_Lifestyle_build.jpg",
+        { src: LEGO_CDN + "blt4a0b8e218d31e0c2/blt5b2fb3bc68725428-11518_10349_11506_10371_Lifestyle_envr.jpg", caption: "With the other planter buddies" },
+        LEGO_CDN + "blt9cce9be1893e765e/blt5b2fb3bc68725428-11518_Lifestyle_envr.jpg",
+        LEGO_CDN + "blt18a324c4bf02006c/blt5b2fb3bc68725428-11518_Lifestyle_envr_2.jpg",
+        { src: LEGO_CDN + "bltbdf11f1a11162630/blt5b2fb3bc68725428-11518_Box5_v39_en-us.png", caption: "Box back" }
+      ],
+      figures: [
+        {
+          id: "red",
+          name: null,
+          nickname: "Red",
+          plant: "Forget-me-not",
+          latin: "Myosotis",
+          pot: "Red",
+          color: "#d8362f",
+          card: { src: LEGO_CDN + "blt920a6fb3043801e1/blt5b2fb3bc68725428-11518_WEB_SEC04_NOBG.png", zoom: 1.6, x: 50, y: 60 },
+          size: { h: 14 },
+          pose: "Standing on two round legs, blowing a kiss",
+          feature: "Long arm swaps for a short one to link arms with Pink",
+          extras: "",
+          greeting: "",
+          story: ""
+        },
+        {
+          id: "pink",
+          name: null,
+          nickname: "Pink",
+          plant: "Bleeding heart",
+          latin: "Lamprocapnos spectabilis",
+          pot: "Pink",
+          color: "#e65fa2",
+          card: { src: LEGO_CDN + "blt0548f859a2bda85c/blt5b2fb3bc68725428-11518_Prod.png", zoom: 1.6, x: 100, y: 75 },
+          size: null,
+          pose: "Standing on two round legs, smiling and blushing",
+          feature: "Links arms with Red",
+          extras: "",
+          greeting: "",
+          story: ""
+        }
+      ]
     }
   ]
 };

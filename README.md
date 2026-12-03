@@ -23,6 +23,7 @@ To use it on a phone, open the hosted app and add it to the home screen. It then
 | 10349 | Happy Plants | 1 Jun 2025 | "Yellow" (dracaena), "Blue" (pilea): no official names yet |
 | 11506 | Rocking Plants | 1 May 2026 | Ellie (echeveria), Lumi (ice plant) |
 | 10371 | Cozy Plants (UK: Cosy Plants) | 1 Nov 2026 | Momi (chamomile), Remi (peppermint) |
+| 11518 | Lovely Plants | 1 Jan 2027 | "Red" (forget-me-not), "Pink" (bleeding heart): names come with the instructions |
 
 - **Home:** collection stats and progress, filter chips (All / Owned / Missing / Wishlist), and every set with its two figures and a progress bar.
 - **Set page:** LEGO's tagline and photo gallery (tap a thumbnail to show it, tap the big picture to enlarge, swipe or arrow keys to browse), pieces, price, ages, release, links to LEGO.com, the building instructions and the review.
@@ -41,7 +42,7 @@ Everything lives in [data.js](data.js); the field list is in its header.
 - **Images:** open the LEGO product page, right-click a gallery image → *Copy image address*, and paste the URL (without the `?…` part) into the set's `gallery`. Use `{ src: "...", fig: "ellie" }` when an image shows one figure: that figure's page lists it first. The figure's tile picture is `card`, a zoom into one side of a group photo. Images are loaded from LEGO's site, never downloaded.
 - **Stories:** copy the headline ("Hi, my name is …") into `greeting` and the text into `story`. They're on pages 4–5 of the set's first instruction booklet. A blank line starts a new paragraph.
 - **Shortcut:** save the product page (Ctrl+S) and the instruction PDFs into `temp/` (not committed) and ask Claude to fill in the set.
-- **Happy Plants names:** if LEGO names Yellow and Blue, set `name` and keep the `id`, so links keep working.
+- **Unnamed figures:** when LEGO names Yellow and Blue (Happy Plants) or Red and Pink (Lovely Plants), set `name` and keep the `id`, so links keep working.
 
 ### Data sources
 
